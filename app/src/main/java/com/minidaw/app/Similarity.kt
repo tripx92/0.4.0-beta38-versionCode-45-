@@ -56,7 +56,7 @@ object Similarity {
         }
         if (nf == 0) { for (i in 0 until min(frames, FN)) re[i] = mono[i] * win[i]; for (i in min(frames, FN) until FN) re[i] = 0.0; java.util.Arrays.fill(im, 0.0)
             fft(re, im); for (k in 0 until FN / 2) mag[k] = sqrt(re[k] * re[k] + im[k] * im[k]); nf = 1 }
-        for (k in mag.indices) mag[k] /= nf
+        for (k in mag.indices) mag[k] = mag[k] / nf
         val bin = rate.toDouble() / FN; var tot = 0.0; var cen = 0.0
         for (k in 1 until mag.size) { tot += mag[k]; cen += mag[k] * k * bin }
         f[3] = (log10(max(20.0, if (tot > 1e-12) cen / tot else 20.0)) / 4.5).toFloat()
