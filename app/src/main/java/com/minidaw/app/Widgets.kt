@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -205,10 +206,10 @@ fun PctKnob(label: String, v: Float, color: androidx.compose.ui.graphics.Color, 
 fun DlyBox(ui: UiState, t: TrackUi, modifier: Modifier = Modifier) {
     val d = t.delayMs
     Box(modifier.clip(RoundedCornerShape(2.dp)).background(if (d != 0f) Pal.orange.copy(alpha = 0.85f) else Pal.btn)
-        .pointerInput(t.id) { androidx.compose.foundation.gestures.detectTapGestures(onDoubleTap = { ui.setTrack(t, Native.T_DELAY, 0f) }) }
+        .pointerInput(t.id) { detectTapGestures(onDoubleTap = { ui.setTrack(t, Native.T_DELAY, 0f) }) }
         .pointerInput(t.id) {
             var acc = 0f
-            androidx.compose.foundation.gestures.detectHorizontalDragGestures(onDragStart = { acc = t.delayMs }) { ch, dx ->
+            detectHorizontalDragGestures(onDragStart = { acc = t.delayMs }) { ch, dx ->
                 ch.consume(); acc = (acc + dx / density * 0.25f).coerceIn(-100f, 100f)
                 ui.setTrack(t, Native.T_DELAY, Math.round(acc * 10f) / 10f)
             }
